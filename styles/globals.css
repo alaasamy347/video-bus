@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white scroll-smooth text-base w-full overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-sm bg-black;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1 bg-white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-poppins_bold;
+  }
+  p {
+    @apply font-poppins_regular;
+  }
+}
+
+@layer utilities {
+  .main_banner {
+    @apply h-[60vh] overflow-hidden relative w-full before:content-[''] before:absolute before:block before:w-full before:h-full before:top-0 before:left-0 before:bg-black before:bg-opacity-55 before:z-10 md:h-[100vh];
+  }
+
+  .light_background {
+    @apply bg-[#f4f2eb] bg-no-repeat bg-fixed bg-cover;
+  }
+
+  .investor_sec {
+    @apply w-full relative before:content-[''] before:absolute before:block before:z-10
+     /* before:bg-black before:bg-opacity-55 */
+      before:top-0 before:left-0 before:w-full before:h-full;
+  }
+
+  .brand_card {
+    @apply block relative h-[200px] md:h-[400px] lg:h-[350px] mb-5 overflow-hidden  [&>.title]:font-bold z-10;
+  }
+
+  .hover_links {
+    @apply w-fit relative capitalize hover:text-primary before:content-[''] before:absolute before:-bottom-1 before:left-0  before:w-0 hover:before:w-[100%] before:h-[1px] before:bg-primary before:transition-all before:ease-in-out before:duration-500;
+  }
+
+  .totop_btn {
+    @apply flex justify-center items-center fixed bottom-5 right-5 w-10 h-10 leading-7 text-white cursor-pointer z-[99] bg-primary rounded-md shadow-lg transition-all ease-in-out duration-500;
+  }
+}
+
+.activeLink {
+  @apply relative text-primary before:content-[''] before:absolute before:-bottom-1 before:left-0  before:w-full before:h-[1px] before:bg-primary before:transition-all before:ease-in-out before:duration-500;
+}
+.animated-title-dark {
+  -webkit-text-stroke: 0.4px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -text-fill-color: transparent;
+  /* -webkit-text-stroke: 1px var(--primary-color); */
+}
+
+/* Drawing Svg Animation */
+/* .path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-miterlimit: 22.9256;
+  animation-duration: 5s;
+  animation-direction: linear;
+  animation-name: dash;
+    animation: dash 5s linear;
+}
+ */
+
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.stroked-title {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -text-fill-color: transparent;
+  -webkit-text-stroke: 0.5px #fff;
+}
